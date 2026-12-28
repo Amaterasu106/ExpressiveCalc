@@ -2,7 +2,7 @@
   {
     "name": "Expressive Calc",
     "id": "expressive-calc",
-    "description": "Lightweight Material 3 Expressive Android calculator with scientific functions, 11-category unit converter, 64-bit programmer mode, finance tools (Tip, Discount, EMI), searchable history, and 8 live themes including Dynamic Material You and AMOLED black.",
+    "description": "Standalone Material 3 Expressive Android calculator app (not a root/One UI module) with scientific functions, 11-category unit converter, 64-bit programmer mode, finance tools (Tip, Discount, EMI), searchable history, and 8 live themes including Dynamic Material You and AMOLED black.",
     "icon": "https://raw.githubusercontent.com/Amaterasu106/ExpressiveCalc/main/assets/icon.png",
     "repoUrl": "https://github.com/Amaterasu106/ExpressiveCalc",
     "githubRepo": "Amaterasu106/ExpressiveCalc",
@@ -14,7 +14,11 @@
     "category": "Utility",
     "author": "Amaterasu106",
     "downloadUrl": "",
-    "screenshots": [],
+    "screenshots": [
+      "https://raw.githubusercontent.com/Amaterasu106/ExpressiveCalc/main/assets/screenshots/calculator.jpg",
+      "https://raw.githubusercontent.com/Amaterasu106/ExpressiveCalc/main/assets/screenshots/scientific.jpg",
+      "https://raw.githubusercontent.com/Amaterasu106/ExpressiveCalc/main/assets/screenshots/unit-converter.jpg"
+    ],
     "platform": "Android"
   }
 ]

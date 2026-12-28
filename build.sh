@@ -1,14 +1,25 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export PREFIX="/data/user/0/com.agy/files/usr"
-export HOME="/data/user/0/com.agy/files"
-export JAVA_HOME="$PREFIX/lib/jvm/java-21-openjdk"
-export PATH="$JAVA_HOME/bin:$PREFIX/bin:/data/user/0/com.agy/files/runtime/bin:$PATH"
-
-PROJECT="/data/user/0/com.agy/files/.gemini/antigravity-app/scratch/ExpressiveCalc"
-ANDROID_JAR="$HOME/android-sdk/platforms/android-35/android.jar"
+PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ANDROID_SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/android-sdk}}"
+ANDROID_JAR="${ANDROID_JAR:-$ANDROID_SDK/platforms/android-35/android.jar}"
 BUILD="$PROJECT/build"
+
+if [ ! -f "$ANDROID_JAR" ]; then
+    echo "ERROR: android.jar not found at $ANDROID_JAR (set ANDROID_HOME or ANDROID_JAR)" >&2
+    exit 1
+fi
+
+KEYSTORE="${KEYSTORE_PATH:-$PROJECT/build_tools/release.jks}"
+KEY_ALIAS="${KEY_ALIAS:-expressive}"
+export KEYSTORE_PASS="${KEYSTORE_PASS:-}"
+export KEY_PASS="${KEY_PASS:-$KEYSTORE_PASS}"
+
+if [ -z "$KEYSTORE_PASS" ]; then
+    echo "ERROR: set KEYSTORE_PASS (and optionally KEY_PASS, KEY_ALIAS, KEYSTORE_PATH) to sign the APK." >&2
+    exit 1
+fi
 
 echo "=== 1. Clean build directory ==="
 rm -rf "$BUILD"
@@ -47,21 +58,20 @@ javac --release 17 -d "$BUILD/tools" "$PROJECT/build_tools/ApkPacker.java"
 java -cp "$BUILD/tools" ApkPacker "$BUILD/base.apk" "$BUILD/dex/classes.dex" "$BUILD/unsigned.apk"
 
 echo "=== 7. Generate signing key (if missing) & sign APK ==="
-KEYSTORE="$PROJECT/build_tools/debug.jks"
 if [ ! -f "$KEYSTORE" ]; then
     keytool -genkeypair -v \
         -keystore "$KEYSTORE" \
-        -storepass android -keypass android \
-        -alias expressive \
+        -storepass "$KEYSTORE_PASS" -keypass "$KEY_PASS" \
+        -alias "$KEY_ALIAS" \
         -keyalg RSA -keysize 2048 -validity 10000 \
-        -dname "CN=Expressive Calc,O=Android,C=US"
+        -dname "CN=Amaterasu106,O=Expressive Calc,C=IN"
 fi
 
 apksigner sign \
     --ks "$KEYSTORE" \
-    --ks-pass pass:android \
-    --key-pass pass:android \
-    --ks-key-alias expressive \
+    --ks-pass "env:KEYSTORE_PASS" \
+    --key-pass "env:KEY_PASS" \
+    --ks-key-alias "$KEY_ALIAS" \
     --v1-signing-enabled true \
     --v2-signing-enabled true \
     --v3-signing-enabled true \

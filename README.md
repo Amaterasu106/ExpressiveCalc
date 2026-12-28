@@ -5,7 +5,7 @@
 <h1 align="center">Expressive Calc</h1>
 
 <p align="center">
-  A sleek, lightweight, Material 3 Expressive Android calculator with scientific functions, unit converter, programmer mode, finance tools, history, and live theme switching.
+  A sleek, lightweight, <strong>standalone</strong> Material 3 Expressive Android calculator app (no root required) with scientific functions, unit converter, programmer mode, finance tools, history, and live theme switching.
 </p>
 
 <p align="center">
@@ -36,9 +36,17 @@
   3. **Programmer:** Simultaneous `HEX` / `DEC` / `OCT` / `BIN` display, `QWORD` / `DWORD` / `WORD` / `BYTE`, bitwise ops (`AND`, `OR`, `XOR`, `NOT`, `<<`, `>>`, `MOD`)
   4. **Finance Tools:** Tip & Split Bill, Discount with tax, and Loan / EMI with visual Principal vs. Interest bar
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/calculator.jpg" width="240" alt="Standard Calculator" />
+  <img src="assets/screenshots/scientific.jpg" width="240" alt="Scientific Calculator" />
+  <img src="assets/screenshots/unit-converter.jpg" width="240" alt="Unit Converter" />
+</p>
+
 ## Install
 
-Download `ExpressiveCalc.apk` from the [Releases](https://github.com/Amaterasu106/ExpressiveCalc/releases) page, or install & track updates automatically via **Orion Store**.
+Download `ExpressiveCalc.apk` from the [Releases](https://github.com/Amaterasu106/ExpressiveCalc/releases) page.
 
 ## Build from Source
 
@@ -46,6 +54,9 @@ Requires OpenJDK 17+, `aapt2`, `d8`, `apksigner`, and Android API 35 `android.ja
 
 ```bash
 chmod +x build.sh
+ANDROID_HOME=/path/to/android-sdk \
+KEYSTORE_PATH=/path/to/release.jks \
+KEYSTORE_PASS=... KEY_PASS=... KEY_ALIAS=expressive \
 ./build.sh
 ```
 
